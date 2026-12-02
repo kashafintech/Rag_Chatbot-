@@ -1,0 +1,15 @@
+# Runtime deps only — keep the serverless bundle small.
+# Use EMBEDDING_PROVIDER=openai on Vercel (no fastembed/onnx).
+fastapi>=0.110.0
+uvicorn>=0.27.0
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+psycopg2-binary>=2.9.9
+openai>=1.12.0
+pypdf>=4.0.0
+python-docx>=1.1.0
+httpx>=0.27.0
+aiofiles>=23.2.0
+python-multipart>=0.0.9
+rank-bm25>=0.2.2
+numpy>=1.26.0

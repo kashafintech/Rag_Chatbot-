@@ -1,0 +1,67 @@
+Production RAG Service – Technical Overview
+==========================================
+
+Purpose
+-------
+This service implements a production-grade Retrieval-Augmented Generation (RAG) pipeline.
+Users can upload their own documents (PDF, DOCX, TXT, MD) and ask questions in natural language.
+Answers are grounded in the retrieved document chunks and always include citations with similarity scores.
+When the documents do not contain enough information, the system refuses to invent an answer.
+
+Supported file types
+--------------------
+Mandatory types: PDF and DOCX.
+Also supported: plain text (.txt) and Markdown (.md).
+Maximum upload size enforced by guardrails is 20 megabytes.
+Empty files and scanned PDFs with no extractable text are rejected.
+
+Ingestion pipeline
+------------------
+1. File bytes are hashed with SHA-256 for duplicate detection.
+2. Text is extracted (pypdf for PDF, python-docx for DOCX).
+3. Text is split into overlapping chunks (default size 512 characters, overlap 64).
+4. Each chunk is embedded with the sentence-transformers all-MiniLM-L6-v2 model (384 dimensions) via the fastembed library.
+5. Metadata and embeddings are stored in Supabase Postgres using the pgvector extension.
+
+Retrieval
+---------
+The system uses hybrid retrieval:
+- Dense retrieval: cosine similarity search with pgvector HNSW index.
+- Sparse retrieval: BM25 over the same chunk corpus.
+Scores are fused: score = alpha * dense + (1 - alpha) * BM25.
+Default alpha is 0.6. Default top-k is 5. Similarity threshold defaults to 0.25.
+
+Answer generation
+-----------------
+An OpenAI-compatible chat model (gpt-4o-mini or a Groq model) receives the top retrieved chunks
+and a strict system prompt that forces citations and refusals.
+If no LLM API key is configured, the service falls back to returning the top passages extractively.
+
+Guardrails
+----------
+- Questions that match common prompt-injection or jailbreak patterns are rejected with HTTP 400.
+- Output is scanned for accidental secret leakage and redacted.
+- Unsupported file types and oversized uploads are blocked before processing.
+
+API design
+----------
+The HTTP API is built with FastAPI and exposes:
+- POST /documents/upload
+- GET /documents
+- DELETE /documents/{id}
+- POST /query
+- GET /health
+Automatic OpenAPI documentation is available at /docs.
+
+Evaluation
+----------
+A golden set of at least 25 questions (answerable and unanswerable) is used to measure
+Hit Rate@k, Mean Reciprocal Rank (MRR), and refusal accuracy.
+At least two retrieval configurations are compared and the results are recorded in EVAL.md.
+
+Design principles
+-----------------
+- No hardcoded secrets; everything comes from environment variables.
+- Clean layered architecture (ingestion, retrieval, generation, guardrails).
+- Meaningful type hints and comments.
+- Reproducible evaluation via a single command.

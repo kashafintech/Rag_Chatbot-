@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production RAG Service</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Production RAG Service</h1>
+      <p class="subtitle">Upload documents · Ask grounded questions · See citations</p>
+      <div id="health" class="health">Checking…</div>
+    </header>
+
+    <main class="grid">
+      <!-- Upload panel -->
+      <section class="card">
+        <h2>Upload Document</h2>
+        <p class="hint">PDF, DOCX, TXT, MD · max 20 MB</p>
+        <form id="upload-form">
+          <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md" required />
+          <button type="submit" id="upload-btn">Upload &amp; Ingest</button>
+        </form>
+        <div id="upload-status" class="status"></div>
+      </section>
+
+      <!-- Document list -->
+      <section class="card">
+        <h2>Documents <button type="button" id="refresh-docs" class="link-btn">Refresh</button></h2>
+        <ul id="doc-list" class="doc-list"></ul>
+        <p id="doc-empty" class="hint">No documents yet.</p>
+      </section>
+
+      <!-- Query panel -->
+      <section class="card full">
+        <h2>Ask a Question</h2>
+        <form id="query-form">
+          <textarea id="question" rows="3" placeholder="What does the policy say about remote work?" required></textarea>
+          <div class="row">
+            <label>Top-K <input type="number" id="top-k" value="5" min="1" max="15" /></label>
+            <button type="submit" id="ask-btn">Ask</button>
+          </div>
+        </form>
+        <div id="answer-box" class="answer-box hidden">
+          <div id="answer-meta" class="meta"></div>
+          <div id="answer-text" class="answer-text"></div>
+          <h3>Citations</h3>
+          <div id="citations" class="citations"></div>
+        </div>
+        <div id="query-status" class="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Portfolio Project 01 · FastAPI + pgvector + local embeddings · <a href="/docs" target="_blank">API Docs</a></p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

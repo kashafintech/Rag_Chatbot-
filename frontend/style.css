@@ -1,0 +1,190 @@
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --border: #2d3a4f;
+  --text: #e7ecf3;
+  --muted: #8b9bb4;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --radius: 12px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.subtitle { color: var(--muted); margin-top: 0.25rem; }
+.health {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.health.ok { border-color: var(--success); color: var(--success); }
+.health.bad { border-color: var(--danger); color: var(--danger); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.card.full { grid-column: 1 / -1; }
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hint { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+input[type="file"],
+textarea,
+input[type="number"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+textarea { resize: vertical; font-family: inherit; }
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.link-btn {
+  background: transparent;
+  color: var(--accent);
+  padding: 0.15rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.link-btn:hover { text-decoration: underline; background: transparent; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.row label { color: var(--muted); font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem; }
+.row input[type="number"] { width: 70px; margin: 0; }
+
+.doc-list { list-style: none; }
+.doc-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 0.5rem;
+}
+.doc-list li:last-child { border-bottom: none; }
+.doc-meta { font-size: 0.8rem; color: var(--muted); }
+.btn-del {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+.btn-del:hover { background: var(--danger); color: white; }
+
+.status {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+.status.ok { color: var(--success); }
+.status.err { color: var(--danger); }
+
+.answer-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.answer-box.hidden { display: none; }
+.meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+.answer-text {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 1rem;
+  white-space: pre-wrap;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+.answer-text.refused { border-left: 3px solid var(--warn); }
+.citations { display: flex; flex-direction: column; gap: 0.75rem; }
+.citation {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+}
+.citation .score {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  margin-right: 0.4rem;
+}
+.citation .src { color: var(--muted); font-size: 0.8rem; }
+.citation .body { margin-top: 0.35rem; color: var(--text); }
+
+footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer a { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+}
