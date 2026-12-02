@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+*.log
+evals/eval_results.json
+.DS_Store
+dist/
+build/
+*.onnx
+.fastembed/
